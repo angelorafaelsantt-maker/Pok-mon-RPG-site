@@ -1,0 +1,31 @@
+{
+  "name": "evolink-teste",
+  "main": "./cloudflare-build/worker.mjs",
+  "compatibility_date": "2025-09-01",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./cloudflare-build/public",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/*"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "EVOLINK",
+        "class_name": "EvoLinkStore"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "EvoLinkStore"
+      ]
+    }
+  ]
+}
